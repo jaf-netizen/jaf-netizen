@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkCode Academy — Content Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --spark: #FF5C2B;
+    --spark-soft: #FF8A65;
+    --night: #0D0D0F;
+    --ink: #1A1A1F;
+    --card: #16161B;
+    --border: #2A2A33;
+    --muted: #6B6B7A;
+    --light: #F0EDE8;
+    --cream: #FAF7F2;
+    --teal: #00C9A7;
+    --yellow: #FFD166;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--night);
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    color: var(--light);
+  }
+  .logo span { color: var(--spark); }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 500;
+    background: var(--spark);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 3rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--spark);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--spark);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--light);
+    margin-bottom: 1.2rem;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--spark);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  /* TABS */
+  .tabs-wrapper {
+    padding: 0 3rem;
+    max-width: 1100px;
+    margin: 2.5rem auto 0;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.3rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .tab {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-bottom: none;
+    transition: all 0.2s;
+    background: none;
+    letter-spacing: 0.02em;
+  }
+  .tab:hover { color: var(--light); }
+  .tab.active {
+    color: var(--light);
+    background: var(--card);
+    border-color: var(--border);
+    border-bottom-color: var(--card);
+    margin-bottom: -1px;
+  }
+
+  /* PANELS */
+  .panel { display: none; padding: 2.5rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  /* WEEK GRID */
+  .strategy-intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .strategy-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--spark);
+    margin-bottom: 0.5rem;
+  }
+  .strategy-item p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .week-block {
+    margin-bottom: 2.5rem;
+  }
+  .week-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    color: var(--light);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .week-num {
+    background: var(--spark);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .week-theme {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .post-card:hover {
+    border-color: var(--spark);
+    transform: translateY(-2px);
+  }
+  .post-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .post-card.reel::before { background: linear-gradient(90deg, var(--spark), var(--spark-soft)); }
+  .post-card.carousel::before { background: linear-gradient(90deg, var(--teal), #00E5CC); }
+  .post-card.story::before { background: linear-gradient(90deg, var(--yellow), #FFB347); }
+
+  .post-type {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .post-type.reel { color: var(--spark); }
+  .post-type.carousel { color: var(--teal); }
+  .post-type.story { color: var(--yellow); }
+
+  .post-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--light);
+    margin-bottom: 0.6rem;
+  }
+  .post-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 0.8rem;
+  }
+  .platform-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .ptag {
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* VIDEO SCRIPTS */
+  .scripts-list { display: flex; flex-direction: column; gap: 2rem; }
+
+  .script-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .script-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .script-meta { flex: 1; }
+  .script-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--spark);
+    margin-bottom: 0.4rem;
+  }
+  .script-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--light);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+  .script-tagline {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .script-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+  }
+  .sbadge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .sbadge.duration { background: rgba(255,92,43,0.15); color: var(--spark); }
+  .sbadge.platform { background: rgba(0,201,167,0.12); color: var(--teal); }
+
+  .script-body { padding: 1.8rem 2rem; }
+
+  .scene {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .scene:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .scene-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0.1rem;
+    line-height: 1.4;
+  }
+  .scene-label span {
+    display: block;
+    font-size: 0.65rem;
+    color: #44444F;
+    margin-top: 0.3rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+  }
+  
+  .scene-visual {
+    font-size: 0.78rem;
+    color: var(--teal);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+  }
+  .scene-script {
+    font-size: 0.92rem;
+    color: var(--light);
+    line-height: 1.75;
+  }
+  .scene-script strong {
+    color: var(--spark);
+    font-weight: 500;
+  }
+  .scene-note {
+    font-size: 0.78rem;
+    color: #55555F;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem;
+  }
+  .tip-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.7rem;
+  }
+  .tip-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--light);
+    margin-bottom: 0.4rem;
+  }
+  .tip-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    nav, .hero, .tabs-wrapper, .panel { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .post-grid { grid-template-columns: 1fr; }
+    .strategy-intro { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .scene { grid-template-columns: 1fr; }
+    .scene-label { margin-bottom: 0.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>Spark</span>Code Academy</div>
+  <div class="badge">Content Strategy</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Month 1 Launch Plan</div>
+  <h1>Your content<br>calendar <em>&</em> scripts</h1>
+  <p class="hero-sub">Built for Instagram & TikTok. Targeting students & young adults. Designed to grow from zero — posting 3x per week.</p>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('calendar')">📅 4-Week Calendar</button>
+    <button class="tab" onclick="showTab('scripts')">🎬 Video Scripts</button>
+    <button class="tab" onclick="showTab('tips')">💡 Execution Tips</button>
+  </div>
+</div>
+
+<!-- CALENDAR PANEL -->
+<div class="panel active" id="panel-calendar">
+
+  <div class="strategy-intro">
+    <div class="strategy-item">
+      <h4>Posting Cadence</h4>
+      <p>3x per week — Tuesday, Thursday, Saturday. Consistent beats frequent when you're starting out.</p>
+    </div>
+    <div class="strategy-item">
+      <h4>Content Mix</h4>
+      <p>40% Reels (reach), 40% Carousels (educate + save), 20% Stories/Polls (engage).</p>
+    </div>
+    <div class="strategy-item">
+      <h4>Month 1 Goal</h4>
+      <p>Establish your brand voice. One viral-worthy Reel. Build the habit before chasing numbers.</p>
+    </div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="week-block">
+    <div class="week-title">
+      <span class="week-num">Week 1</span>
+      <span>Introduce SparkCode to the world</span>
+      <span class="week-theme">— Theme: "Why Tech?"</span>
+    </div>
+    <div class="post-grid">
+      <div class="post-card reel">
+        <div class="post-type reel">▶ Reel · Tue</div>
+        <div class="post-title">"Nobody told me learning to code could feel like this"</div>
+        <div class="post-desc">Brand intro Reel. Show the energy, the students, the mission. Hook-first storytelling. End with your offer.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+      <div class="post-card carousel">
+        <div class="post-type carousel">◼ Carousel · Thu</div>
+        <div class="post-title">"5 tech skills that are hiring RIGHT NOW in 2025"</div>
+        <div class="post-desc">Swipeable list post. Each slide = 1 skill + avg salary + time to learn. Highly saveable.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+      <div class="post-card story">
+        <div class="post-type story">◯ Poll/Story · Sat</div>
+        <div class="post-title">"Which tech skill do you want to learn first?"</div>
+        <div class="post-desc">Poll sticker with 4 options. Builds early engagement data and makes the audience feel involved.</div>
+        <div class="platform-tags"><span class="ptag">Instagram Stories</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-block">
+    <div class="week-title">
+      <span class="week-num">Week 2</span>
+      <span>Educate & build trust</span>
+      <span class="week-theme">— Theme: "Myth-busting"</span>
+    </div>
+    <div class="post-grid">
+      <div class="post-card reel">
+        <div class="post-type reel">▶ Reel · Tue</div>
+        <div class="post-title">"You don't need to be good at maths to code — here's proof"</div>
+        <div class="post-desc">Myth-busting Reel. Super relatable for young audiences afraid to start. Big potential reach.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+      <div class="post-card carousel">
+        <div class="post-type carousel">◼ Carousel · Thu</div>
+        <div class="post-title">"What a week at SparkCode actually looks like"</div>
+        <div class="post-desc">Behind-the-scenes carousel. Show your curriculum, instructors, student vibe. Builds brand authenticity.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span></div>
+      </div>
+      <div class="post-card reel">
+        <div class="post-type reel">▶ Reel · Sat</div>
+        <div class="post-title">"I built my first app in 30 days. Here's what happened."</div>
+        <div class="post-desc">Student transformation story (real or scripted example). Emotional, relatable, aspirational. Great for shares.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-block">
+    <div class="week-title">
+      <span class="week-num">Week 3</span>
+      <span>Teach something real</span>
+      <span class="week-theme">— Theme: "Free Value"</span>
+    </div>
+    <div class="post-grid">
+      <div class="post-card carousel">
+        <div class="post-type carousel">◼ Carousel · Tue</div>
+        <div class="post-title">"What is an API? Explained in 5 slides (no jargon)"</div>
+        <div class="post-desc">Pure education carousel. Beginner-friendly concept breakdown. The kind of post students screenshot and save.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+      <div class="post-card reel">
+        <div class="post-type reel">▶ Reel · Thu</div>
+        <div class="post-title">"60 seconds: What does a web developer actually do all day?"</div>
+        <div class="post-desc">Quick explainer Reel. Demystifies the job. Targets students unsure if tech is "for them."</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+      <div class="post-card story">
+        <div class="post-type story">◯ Q&A Story · Sat</div>
+        <div class="post-title">"Ask us anything about breaking into tech 👇"</div>
+        <div class="post-desc">Question box sticker. Collect questions, answer the best ones next week. Creates a content loop.</div>
+        <div class="platform-tags"><span class="ptag">Instagram Stories</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-block">
+    <div class="week-title">
+      <span class="week-num">Week 4</span>
+      <span>Convert your audience</span>
+      <span class="week-theme">— Theme: "Take Action"</span>
+    </div>
+    <div class="post-grid">
+      <div class="post-card reel">
+        <div class="post-type reel">▶ Reel · Tue</div>
+        <div class="post-title">"Answer your Q&As" Reel</div>
+        <div class="post-desc">Answer top 3 questions from Week 3's Q&A box. Shows responsiveness, builds community, drives trust.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+      <div class="post-card carousel">
+        <div class="post-type carousel">◼ Carousel · Thu</div>
+        <div class="post-title">"Your roadmap: 0 to job-ready in tech (step by step)"</div>
+        <div class="post-desc">High-value roadmap carousel. Positions SparkCode as the path. Ends with a clear CTA to your program.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+      <div class="post-card reel">
+        <div class="post-type reel">▶ Reel · Sat</div>
+        <div class="post-title">"Month 1 recap — here's what we built together"</div>
+        <div class="post-desc">Wrap-up Reel. Show community growth, engagement highlights, what's coming. Builds momentum for Month 2.</div>
+        <div class="platform-tags"><span class="ptag">Instagram</span><span class="ptag">TikTok</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SCRIPTS PANEL -->
+<div class="panel" id="panel-scripts">
+  <div class="scripts-list">
+
+    <!-- SCRIPT 1 -->
+    <div class="script-card">
+      <div class="script-header">
+        <div class="script-meta">
+          <div class="script-num">Script 01 · Week 1, Tuesday</div>
+          <div class="script-title">"Nobody told me learning to code could feel like this"</div>
+          <div class="script-tagline">Brand launch Reel — hook-first, emotional, introduces SparkCode</div>
+        </div>
+        <div class="script-badges">
+          <span class="sbadge duration">45–60 secs</span>
+          <span class="sbadge platform">Reels + TikTok</span>
+        </div>
+      </div>
+      <div class="script-body">
+        <div class="scene">
+          <div class="scene-label">HOOK<span>0–3 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-visual">[Fast cut. Loud trending audio. Text on screen: "POV: You finally decided to learn tech"]</div>
+            <div class="scene-script"><strong>On screen:</strong> Show hands typing fast, a screen full of code, then zoom out to a smiling face.</div>
+            <div class="scene-note">No talking yet. Let the visual hook them first.</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">PROBLEM<span>3–12 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"Everyone says learning to code is hard. Everyone says tech is only for 'smart people.' Everyone says you need a degree, years of experience, or to already know someone in the industry..."</div>
+            <div class="scene-note">Speak directly to camera. Casual tone. Let it build tension.</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">PIVOT<span>12–20 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"<strong>They lied to you.</strong>" <br><br>[Pause. Slight smile.] <br><br>"Because I've watched students with zero background go from scrolling TikTok to building actual apps — in weeks. Not years."</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">PROOF<span>20–40 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-visual">[Cut to quick clips: students in sessions, screenshots of projects, before/after moments]</div>
+            <div class="scene-script">"At SparkCode Academy, we teach you tech the way it was always supposed to be taught — with real projects, real mentors, and a community that actually has your back."</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">CTA<span>40–55 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"If you've been waiting for a sign — <strong>this is it.</strong> Follow us. Your tech journey starts right here."</div>
+            <div class="scene-visual">[End card: SparkCode logo + "Follow for daily tech tips"]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPT 2 -->
+    <div class="script-card">
+      <div class="script-header">
+        <div class="script-meta">
+          <div class="script-num">Script 02 · Week 2, Tuesday</div>
+          <div class="script-title">"You don't need to be good at maths to code"</div>
+          <div class="script-tagline">Myth-busting Reel — removes the #1 barrier for young audiences</div>
+        </div>
+        <div class="script-badges">
+          <span class="sbadge duration">30–45 secs</span>
+          <span class="sbadge platform">Reels + TikTok</span>
+        </div>
+      </div>
+      <div class="script-body">
+        <div class="scene">
+          <div class="scene-label">HOOK<span>0–3 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-visual">[Text overlay in big bold letters: "CODING IS NOT MATHS."]</div>
+            <div class="scene-script"><strong>Say out loud:</strong> "Okay I'm going to settle this once and for all."</div>
+            <div class="scene-note">Confident energy. Fast delivery.</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">MYTH<span>3–12 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"So many people think you need to be amazing at maths to code. I used to believe that too. <strong>It's one of the biggest myths in tech.</strong>"</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">TRUTH<span>12–28 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"Most coding is just — <strong>logic</strong>. It's giving a computer step-by-step instructions. Like a recipe. You don't need calculus to build a website. You don't need algebra to make an app. You need <strong>problem-solving</strong> — and that's something you already do every day."</div>
+            <div class="scene-visual">[Optional: show a simple, clean code example on screen — nothing scary]</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">CTA<span>28–40 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"If that's been the thing holding you back — <strong>let it go.</strong> We teach students who 'failed maths' in school how to build real tech products. Follow us and we'll show you how."</div>
+            <div class="scene-note">Point to the follow button or use a "follow" text sticker.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPT 3 -->
+    <div class="script-card">
+      <div class="script-header">
+        <div class="script-meta">
+          <div class="script-num">Script 03 · Week 3, Thursday</div>
+          <div class="script-title">"What does a web developer actually do all day?"</div>
+          <div class="script-tagline">60-second explainer — demystifies a tech career for curious beginners</div>
+        </div>
+        <div class="script-badges">
+          <span class="sbadge duration">55–65 secs</span>
+          <span class="sbadge platform">Reels + TikTok</span>
+        </div>
+      </div>
+      <div class="script-body">
+        <div class="scene">
+          <div class="scene-label">HOOK<span>0–3 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"Ever wondered what a web developer actually does when they sit down at their laptop? <strong>Let me show you — in 60 seconds.</strong>"</div>
+            <div class="scene-visual">[Cut to laptop screen. Timer graphic on screen: "60 seconds starting now"]</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">SEGMENT 1<span>3–18 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"First — they check what needs to be built. Maybe it's a new button on a website. Maybe it's fixing something broken. They open up their code editor — think of it like <strong>Word, but for building websites.</strong>"</div>
+            <div class="scene-visual">[Screen recording of VS Code opening — keep it clean and simple]</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">SEGMENT 2<span>18–38 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"Then they write code. HTML shapes the page. CSS makes it look good. JavaScript makes it <strong>do things</strong> — like when you click a button and something happens. They test it, they tweak it, they break it, they fix it."</div>
+            <div class="scene-visual">[Quick screen cuts showing HTML, CSS, JS — 1 second each, fun pacing]</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">WRAP<span>38–52 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"By end of day, they've contributed to something millions of people might use. A feature on an app. A fix on a website. That's the job. <strong>And yes — you can learn to do this.</strong>"</div>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="scene-label">CTA<span>52–65 secs</span></div>
+          <div class="scene-content">
+            <div class="scene-script">"We teach this at SparkCode from scratch. Comment <strong>'START'</strong> below and I'll DM you how to begin."</div>
+            <div class="scene-note">The "comment a word" CTA is one of the best engagement drivers on TikTok and Instagram right now.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TIPS PANEL -->
+<div class="panel" id="panel-tips">
+  <p class="section-label">Execution advice for a brand-new account</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <h4>Hook = everything</h4>
+      <p>You have 1.5 seconds before someone scrolls. Your first frame must be a bold text overlay, a surprising statement, or a striking visual. Never start with "Hey guys".</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📲</div>
+      <h4>Post to TikTok first</h4>
+      <p>TikTok's algorithm is more forgiving for zero-follower accounts. Post there first, see how it performs, then repurpose to Instagram Reels within 24 hours.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💾</div>
+      <h4>Design carousels to be saved</h4>
+      <p>End every carousel with "Save this for later 🔖" — saves signal high value to Instagram's algorithm and push your post to new audiences days later.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎵</div>
+      <h4>Use trending audio</h4>
+      <p>On both platforms, use audio with an upward arrow (↑) — it means it's trending. Even educational content gets 2–3x more reach with trending sounds underneath.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💬</div>
+      <h4>Reply to every comment</h4>
+      <p>In your first month, reply to every single comment within 2 hours. This signals activity to the algorithm and builds the kind of loyal early audience money can't buy.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📊</div>
+      <h4>Track one metric per week</h4>
+      <p>Don't obsess over followers. Track "saves" on carousels and "shares" on Reels — these are the real signals that your content is connecting with people.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🧠</div>
+      <h4>Batch-create your content</h4>
+      <p>Pick one day a week (Sunday works well) to film 2–3 Reels and design your carousel. Scheduling everything in advance removes the stress and keeps consistency.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔥</div>
+      <h4>Don't wait for "perfect"</h4>
+      <p>Your first 10 posts are practice. Post them anyway. The algorithm rewards consistency over perfection, and your confidence on camera will grow rapidly with each one.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  SparkCode Academy · Content Strategy Plan · Month 1
+</footer>
+
+<script>
+  function showTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`[onclick="showTab('${tab}')"]`).classList.add('active');
+    document.getElementById(`panel-${tab}`).classList.add('active');
+  }
+</script>
+</body>
+</html>
